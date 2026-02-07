@@ -1,0 +1,124 @@
+{
+  "configById": {
+    "3D!1": {
+      "layers": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid",
+          "instanceId": "grid_instance",
+          "layerId": "foxglove.Grid",
+          "position": [0, 0, 0],
+          "rotation": [0, 0, 0],
+          "size": 100,
+          "divisions": 100,
+          "lineWidth": 1,
+          "color": "#248eff",
+          "alpha": 0.5
+        }
+      },
+      "cameraState": {
+        "perspective": true,
+        "distance": 50,
+        "phi": 60,
+        "thetaOffset": 45,
+        "targetOffset": [0, 0, 0],
+        "target": [0, 0, 0],
+        "targetOrientation": [0, 0, 0, 1],
+        "fovy": 45,
+        "near": 0.1,
+        "far": 5000
+      },
+      "followMode": "follow-position",
+      "followTf": "world",
+      "scene": {},
+      "transforms": {},
+      "topics": {
+        "/cloud_registered": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "minValue": 0,
+          "maxValue": 255,
+          "pointSize": 2
+        },
+        "/livox/lidar": {
+          "visible": true,
+          "colorField": "reflectivity",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "pointSize": 2
+        },
+        "/Laser_map": {
+          "visible": true,
+          "colorField": "intensity",
+          "colorMode": "colormap",
+          "colorMap": "turbo",
+          "pointSize": 1
+        }
+      },
+      "layersSettings": {
+        "grid": {
+          "visible": true,
+          "frameLocked": true,
+          "label": "Grid"
+        }
+      }
+    },
+    "RawMessages!2": {
+      "topicPath": "/livox/lidar",
+      "diffMode": false,
+      "diffTopicPath": ""
+    },
+    "Plot!3": {
+      "paths": [
+        {
+          "value": "/livox/imu.linear_acceleration.x",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/livox/imu.linear_acceleration.y",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        },
+        {
+          "value": "/livox/imu.linear_acceleration.z",
+          "enabled": true,
+          "timestampMethod": "receiveTime"
+        }
+      ],
+      "minXValue": 0,
+      "maxXValue": 10,
+      "minYValue": -2,
+      "maxYValue": 12
+    }
+  },
+  "globalVariables": {},
+  "userNodes": {},
+  "layout": {
+    "first": "3D!1",
+    "second": {
+      "first": "RawMessages!2",
+      "second": "Plot!3",
+      "direction": "column",
+      "splitPercentage": 50
+    },
+    "direction": "row",
+    "splitPercentage": 70
+  },
+  "savedProps": {
+    "3D!1": {
+      "cameraState": {
+        "perspective": true,
+        "distance": 30,
+        "phi": 60,
+        "thetaOffset": 45
+      }
+    }
+  },
+  "playbackConfig": {
+    "speed": 1
+  }
+}

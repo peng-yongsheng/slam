@@ -1,0 +1,35 @@
+# Git
+.git
+.gitignore
+
+# Docker
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Scripts
+*.sh
+!entrypoint.sh
+
+# Documentation
+*.md
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+
+# Build artifacts (if any)
+build/
+dist/
+*.deb
+
+# Cache
+.cache/
+
+# 注意: deps/ 目录需要包含在构建上下文中
+# 因为它包含 Livox-SDK2 和 Sophus

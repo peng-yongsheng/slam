@@ -1,0 +1,24 @@
+# Logs
+*.log
+
+# Python
+*.pyc
+__pycache__/
+
+# macOS
+.DS_Store
+
+# Dependencies (large submodules)
+deps/*/
+FAST_LIO/
+livox_ros_driver2/
+
+# Temporary files
+Dockerfile.novnc
+debug_bridge.sh
+test_bridge.sh
+foxglove_mcp_server.py
+
+# Build artifacts
+build/
+*.deb
