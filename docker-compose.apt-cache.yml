@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  apt-cache:
+    image: sameersbn/apt-cacher-ng:latest
+    container_name: apt-cache
+    ports:
+      - "3142:3142"
+    volumes:
+      - apt-cache-data:/var/cache/apt-cacher-ng
+    environment:
+      - APT_CACHER_NG_ADMIN_EMAIL=admin@localhost
+    restart: unless-stopped
+    networks:
+      - apt-cache-net
+
+volumes:
+  apt-cache-data:
+    driver: local
+
+networks:
+  apt-cache-net:
+    driver: bridge

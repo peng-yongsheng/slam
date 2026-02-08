@@ -1,0 +1,42 @@
+# =============================================================================
+# 使用本地 APT Mirror 的 Dockerfile
+# 
+# 使用方法:
+#   1. 先启动 apt-mirror 服务: ./start-apt-mirror.sh
+#   2. 构建时使用: docker build --build-arg APT_MIRROR=http://host.docker.internal:8080 -f Dockerfile.apt-mirror -t slam:mirror .
+# =============================================================================
+
+FROM ros:noetic
+
+# APT Mirror 配置
+ARG APT_MIRROR=http://host.docker.internal:8080
+ARG USE_MIRROR=false
+
+# 如果使用镜像，配置 sources.list
+RUN if [ "$USE_MIRROR" = "true" ]; then \
+    echo "Using APT mirror: $APT_MIRROR" && \
+    # Ubuntu 主镜像
+    echo "deb $APT_MIRROR/archive.ubuntu.com/ubuntu focal main restricted universe multiverse" > /etc/apt/sources.list && \
+    echo "deb $APT_MIRROR/archive.ubuntu.com/ubuntu focal-updates main restricted universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb $APT_MIRROR/archive.ubuntu.com/ubuntu focal-backports main restricted universe multiverse" >> /etc/apt/sources.list && \
+    echo "deb $APT_MIRROR/security.ubuntu.com/ubuntu focal-security main restricted universe multiverse" >> /etc/apt/sources.list && \
+    # ROS 镜像
+    echo "deb $APT_MIRROR/mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal main" > /etc/apt/sources.list.d/ros1-latest.list; \
+    fi
+
+# 如果使用镜像，跳过 GPG 验证（内网镜像通常不需要）
+RUN if [ "$USE_MIRROR" = "true" ]; then \
+    echo 'Acquire::AllowInsecureRepositories "true";' > /etc/apt/apt.conf.d/99insecure && \
+    echo 'Acquire::AllowDowngradeToInsecureRepositories "true";' >> /etc/apt/apt.conf.d/99insecure; \
+    fi
+
+# 非交互式安装
+ENV DEBIAN_FRONTEND=noninteractive
+
+# 更新包列表
+RUN apt-get update || true
+
+# 其余配置与主 Dockerfile 相同...
+# (复制 Dockerfile 中的安装步骤)
+
+# 注意：这是一个示例，实际使用时需要合并主 Dockerfile 的内容

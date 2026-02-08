@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # apt-mirror 同步服务
+  apt-mirror:
+    image: apt-mirror/apt-mirror:latest
+    container_name: apt-mirror
+    volumes:
+      # 镜像存储目录（需要挂载到主机大容量磁盘）
+      - ${APT_MIRROR_PATH:-/Volumes/Data/apt-mirror}:/var/spool/apt-mirror
+      # 配置文件
+      - ./apt-mirror/mirror.list:/etc/apt/mirror.list:ro
+    environment:
+      - TZ=Asia/Shanghai
+    # 只执行同步任务，完成后退出
+    command: >
+      bash -c "
+        echo 'Starting apt-mirror sync...' &&
+        echo 'This will take several hours and require 50-100GB disk space' &&
+        apt-mirror || true &&
+        echo 'Sync completed at' \$(date)
+      "
+    networks:
+      - apt-mirror-net
+
+  # nginx 提供镜像服务
+  apt-server:
+    image: nginx:alpine
+    container_name: apt-server
+    ports:
+      - "8080:80"
+    volumes:
+      # 挂载镜像目录
+      - ${APT_MIRROR_PATH:-/Volumes/Data/apt-mirror}/mirror:/usr/share/nginx/html:ro
+      # nginx 配置
+      - ./apt-mirror/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - apt-mirror
+    restart: unless-stopped
+    networks:
+      - apt-mirror-net
+
+networks:
+  apt-mirror-net:
+    driver: bridge

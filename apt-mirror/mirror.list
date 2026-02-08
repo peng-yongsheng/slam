@@ -1,0 +1,36 @@
+############# config ##################
+#
+# 基础目录（需要足够空间，建议 100GB+）
+set base_path    /var/spool/apt-mirror
+#
+# 镜像线程数
+set mirror_path  $base_path/mirror
+set skel_path    $base_path/skel
+set var_path     $base_path/var
+set cleanscript  $var_path/clean.sh
+set defaultarch  amd64
+set postmirror_script $var_path/postmirror.sh
+set run_postmirror 0
+set nthreads     20
+set _tilde 0
+#
+############# end config ##############
+
+# Ubuntu 20.04 (focal) - 基础系统
+deb http://archive.ubuntu.com/ubuntu focal main restricted universe multiverse
+deb http://archive.ubuntu.com/ubuntu focal-updates main restricted universe multiverse
+deb http://archive.ubuntu.com/ubuntu focal-backports main restricted universe multiverse
+deb http://security.ubuntu.com/ubuntu focal-security main restricted universe multiverse
+
+# Ubuntu Ports (ARM64 架构，用于 OrangePi 等)
+deb http://ports.ubuntu.com/ubuntu-ports focal main restricted universe multiverse
+deb http://ports.ubuntu.com/ubuntu-ports focal-updates main restricted universe multiverse
+deb http://ports.ubuntu.com/ubuntu-ports focal-security main restricted universe multiverse
+
+# ROS Noetic (清华镜像源)
+deb http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu focal main
+
+# 清理脚本
+clean http://archive.ubuntu.com/ubuntu
+clean http://ports.ubuntu.com/ubuntu-ports
+clean http://mirrors.tuna.tsinghua.edu.cn/ros/ubuntu
